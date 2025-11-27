@@ -1,0 +1,193 @@
+/* Dark Theme Setup */
+:root {
+  --bg-color: #050505;
+  --card-bg: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --accent: #8b5cf6; /* Purple */
+  --accent-glow: #22d3ee; /* Cyan */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  font-family: 'Inter', sans-serif;
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.app-container {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: 50px;
+}
+
+/* Glowing Background Blobs */
+.blob {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.2;
+  z-index: 0;
+}
+.blob.purple { top: -100px; left: -100px; background: #7c3aed; }
+.blob.blue { bottom: -100px; right: -100px; background: #2563eb; }
+
+.content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Typography */
+.title {
+  font-size: 4rem;
+  font-weight: 800;
+  margin: 0;
+  background: linear-gradient(to right, #22d3ee, #c084fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-align: center;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+}
+
+/* Search Box */
+.search-box {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 50px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 20px 30px;
+  border-radius: 50px;
+  border: 1px solid #333;
+  background: #111;
+  color: white;
+  font-size: 1.1rem;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box; /* Fixes padding issues */
+}
+
+.search-box input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+.search-box button {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background: linear-gradient(90deg, #7c3aed, #2563eb);
+  border: none;
+  color: white;
+  padding: 10px 30px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+  height: 45px;
+}
+
+.search-box button:hover {
+  transform: scale(1.05);
+}
+
+/* Mood Display */
+.mood-display {
+  margin-bottom: 40px;
+  text-align: center;
+}
+.mood-value {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--accent-glow);
+  text-transform: uppercase;
+  text-shadow: 0 0 15px rgba(34, 211, 238, 0.5);
+  display: block;
+}
+
+/* Song Grid */
+.song-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.song-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-decoration: none;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.song-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+
+.song-card img {
+  width: 70px;
+  height: 70px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.song-info h3 {
+  margin: 0 0 5px 0;
+  font-size: 1.1rem;
+}
+
+.song-info p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.disc-icon {
+  margin-left: auto;
+  color: #555;
+  transition: 0.3s;
+}
+
+.song-card:hover .disc-icon {
+  color: var(--accent);
+  transform: rotate(180deg);
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin { 
+  from { transform: rotate(0deg); } 
+  to { transform: rotate(360deg); } 
+}
